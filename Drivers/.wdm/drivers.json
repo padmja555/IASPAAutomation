@@ -1,0 +1,26 @@
+{
+    "win64_edgedriver_latest_for_114.0.1823": {
+        "timestamp": "19/07/2023",
+        "binary_path": "./../Drivers\\.wdm\\drivers\\edgedriver\\win64\\114.0.1823.86\\msedgedriver.exe"
+    },
+    "win64_edgedriver_latest_for_115.0.1901": {
+        "timestamp": "05/08/2023",
+        "binary_path": "./../Drivers\\.wdm\\drivers\\edgedriver\\win64\\115.0.1901.188\\msedgedriver.exe"
+    },
+    "win64_edgedriver_latest_for_117.0.2045": {
+        "timestamp": "14/10/2023",
+        "binary_path": "./../Drivers\\.wdm\\drivers\\edgedriver\\win64\\117.0.2045.60\\msedgedriver.exe"
+    },
+    "win64_edgedriver_latest_for_118.0.2088": {
+        "timestamp": "02/11/2023",
+        "binary_path": "./../Drivers\\.wdm\\drivers\\edgedriver\\win64\\118.0.2088.76\\msedgedriver.exe"
+    },
+    "win64_edgedriver_latest_for_119.0.2151": {
+        "timestamp": "15/11/2023",
+        "binary_path": "./../Drivers\\.wdm\\drivers\\edgedriver\\win64\\119.0.2151.58\\msedgedriver.exe"
+    },
+    "win64_edgedriver_latest_for_136.0.3240": {
+        "timestamp": "07/05/2025",
+        "binary_path": "./../Drivers\\.wdm\\drivers\\edgedriver\\win64\\136.0.3240.50\\msedgedriver.exe"
+    }
+}

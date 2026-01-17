@@ -1,0 +1,1195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>IASPA_SanityTestSuit_Report_</title>
+    <meta name="generator" content="HTMLTestRunner 0.8.2"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    
+<style type="text/css" media="screen">
+body        { font-family: verdana, arial, helvetica, sans-serif; font-size: 80%; }
+table       { font-size: 100%; }
+pre         { }
+
+/* -- heading ---------------------------------------------------------------------- */
+h1 {
+	font-size: 16pt;
+	color: gray;
+}
+.heading {
+    margin-top: 0ex;
+    margin-bottom: 1ex;
+}
+
+.heading .attribute {
+    margin-top: 1ex;
+    margin-bottom: 0;
+}
+
+.heading .description {
+    margin-top: 4ex;
+    margin-bottom: 6ex;
+}
+
+/* -- css div popup ------------------------------------------------------------------------ */
+a.popup_link {
+}
+
+a.popup_link:hover {
+    color: red;
+}
+
+.popup_window {
+    display: none;
+    position: relative;
+    left: 0px;
+    top: 0px;
+    /*border: solid #627173 1px; */
+    padding: 10px;
+    background-color: #E6E6D6;
+    font-family: "Lucida Console", "Courier New", Courier, monospace;
+    text-align: left;
+    font-size: 8pt;
+    width: 500px;
+}
+
+}
+/* -- report ------------------------------------------------------------------------ */
+#show_detail_line {
+    margin-top: 3ex;
+    margin-bottom: 1ex;
+}
+#result_table {
+    width: 80%;
+    border-collapse: collapse;
+    border: 1px solid #777;
+}
+#header_row {
+    font-weight: bold;
+    color: white;
+    background-color: #777;
+}
+#result_table td {
+    border: 1px solid #777;
+    padding: 2px;
+}
+#total_row  { font-weight: bold; }
+.passClass  { background-color: #6c6; }
+.failClass  { background-color: #c60; }
+.errorClass { background-color: #c00; }
+.passCase   { color: #6c6; }
+.failCase   { color: #c60; font-weight: bold; }
+.errorCase  { color: #c00; font-weight: bold; }
+.hiddenRow  { display: none; }
+.testcase   { margin-left: 2em; }
+
+
+/* -- ending ---------------------------------------------------------------------- */
+#ending {
+}
+
+</style>
+
+</head>
+<body>
+<script language="javascript" type="text/javascript"><!--
+output_list = Array();
+
+/* level - 0:Summary; 1:Failed; 2:All */
+function showCase(level) {
+    trs = document.getElementsByTagName("tr");
+    for (var i = 0; i < trs.length; i++) {
+        tr = trs[i];
+        id = tr.id;
+        if (id.substr(0,2) == 'ft') {
+            if (level < 1) {
+                tr.className = 'hiddenRow';
+            }
+            else {
+                tr.className = '';
+            }
+        }
+        if (id.substr(0,2) == 'pt') {
+            if (level > 1) {
+                tr.className = '';
+            }
+            else {
+                tr.className = 'hiddenRow';
+            }
+        }
+    }
+}
+
+
+function showClassDetail(cid, count) {
+    var id_list = Array(count);
+    var toHide = 1;
+    for (var i = 0; i < count; i++) {
+        tid0 = 't' + cid.substr(1) + '.' + (i+1);
+        tid = 'f' + tid0;
+        tr = document.getElementById(tid);
+        if (!tr) {
+            tid = 'p' + tid0;
+            tr = document.getElementById(tid);
+        }
+        id_list[i] = tid;
+        if (tr.className) {
+            toHide = 0;
+        }
+    }
+    for (var i = 0; i < count; i++) {
+        tid = id_list[i];
+        if (toHide) {
+            document.getElementById('div_'+tid).style.display = 'none'
+            document.getElementById(tid).className = 'hiddenRow';
+        }
+        else {
+            document.getElementById(tid).className = '';
+        }
+    }
+}
+
+
+function showTestDetail(div_id){
+    var details_div = document.getElementById(div_id)
+    var displayState = details_div.style.display
+    // alert(displayState)
+    if (displayState != 'block' ) {
+        displayState = 'block'
+        details_div.style.display = 'block'
+    }
+    else {
+        details_div.style.display = 'none'
+    }
+}
+
+
+function html_escape(s) {
+    s = s.replace(/&/g,'&amp;');
+    s = s.replace(/</g,'&lt;');
+    s = s.replace(/>/g,'&gt;');
+    return s;
+}
+
+/* obsoleted by detail in <div>
+function showOutput(id, name) {
+    var w = window.open("", //url
+                    name,
+                    "resizable,scrollbars,status,width=800,height=450");
+    d = w.document;
+    d.write("<pre>");
+    d.write(html_escape(output_list[id]));
+    d.write("\n");
+    d.write("<a href='javascript:window.close()'>close</a>\n");
+    d.write("</pre>\n");
+    d.close();
+}
+*/
+--></script>
+
+<div class='heading'>
+<h1>IASPA_SanityTestSuit_Report_</h1>
+<p class='attribute'><strong>Start Time:</strong> 2023-11-14 21:34:07</p>
+<p class='attribute'><strong>Duration:</strong> 0:09:53.025459</p>
+<p class='attribute'><strong>Status:</strong> Pass 16 Error 4</p>
+
+<p class='description'>Acceptance Tests</p>
+</div>
+
+
+
+<p id='show_detail_line'>Show
+<a href='javascript:showCase(0)'>Summary</a>
+<a href='javascript:showCase(1)'>Failed</a>
+<a href='javascript:showCase(2)'>All</a>
+</p>
+<table id='result_table'>
+<colgroup>
+<col align='left' />
+<col align='right' />
+<col align='right' />
+<col align='right' />
+<col align='right' />
+<col align='right' />
+</colgroup>
+<tr id='header_row'>
+    <td>Test Group/Test case</td>
+    <td>Count</td>
+    <td>Pass</td>
+    <td>Fail</td>
+    <td>Error</td>
+    <td>View</td>
+    <td>Additional details</td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.HomePage_TC.IASPAHomePageTest</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c1',1)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt1.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_HomePage_Calender_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt1.1')" >
+        pass</a>
+
+    <div id='div_pt1.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt1.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt1.1: self.ISAPAURL: https://iaspahebron.wixsite.com/website
+clicking on hyperlink This site was designed with the
+.com
+website builder. Create your website today.
+Start Now https://www.wix.com/lpviral/enviral?utm_campaign=vir_wixad_live&amp;adsVersion=white&amp;orig_msid=ee88e483-8d3b-4bc3-9144-6ed5380295be
+clicking on hyperlink Home https://iaspahebron.wixsite.com/website
+clicking on hyperlink  https://iaspahebron.wixsite.com/website/calendar-1
+completed clicking on it
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_HomePage_Calender_TC.png' href='images/test_HomePage_Calender_TC.png' > 
+        <img src='images/test_HomePage_Calender_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.About_TC.IASPAAboutPageTest</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c2',1)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt2.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_AboutPage</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt2.1')" >
+        pass</a>
+
+    <div id='div_pt2.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt2.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt2.1: IASPAURL: https://iaspahebron.wixsite.com/website
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_AboutPage.png' href='images/test_AboutPage.png' > 
+        <img src='images/test_AboutPage.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.Culture_TC.IASPACulturePageTest</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c3',1)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt3.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_Culture_Submenu_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt3.1')" >
+        pass</a>
+
+    <div id='div_pt3.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt3.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt3.1: culture.innerHTML: None
+**********************Culture click is complete **************
+**********************Events click is complete **************
+culture.innerHTML: None
+**********************FineArts click is complete **************
+culture.innerHTML: None
+**********************Gallery click is complete **************
+../Reports/images/test_IASPA_Culture_Submenu_TC.png,Name:test_IASPA_Culture_Submenu_TC
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_Culture_Submenu_TC.png' href='images/test_IASPA_Culture_Submenu_TC.png' > 
+        <img src='images/test_IASPA_Culture_Submenu_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.Sports_TC.IASPASportsPageTest</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c4',1)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt4.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_Sports_Submenu_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt4.1')" >
+        pass</a>
+
+    <div id='div_pt4.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt4.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt4.1: culture.innerHTML: None
+**********************Sports click is complete **************
+**********************Block click is complete **************
+culture.innerHTML: None
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_Sports_Submenu_TC.png' href='images/test_IASPA_Sports_Submenu_TC.png' > 
+        <img src='images/test_IASPA_Sports_Submenu_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.More_TC.MorePageTest</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c5',1)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt5.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_More_Submenu_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt5.1')" >
+        pass</a>
+
+    <div id='div_pt5.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt5.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt5.1: More.innerHTML: None
+**********************More click is complete **************
+More.innerHTML: None
+**********************Membership  click is complete **************
+culture.innerHTML: None
+**********************shop link click is complete **************
+shop.innerHTML: None
+**********************Faq link click is complete **************
+faq.innerHTML: None
+**********************Memberexperience link click is complete **************
+memberexperience.innerHTML: None
+********************** MemberActivities link click is complete **************
+memberexperience.innerHTML: None
+********************** acad link click is complete **************
+memberexperience.innerHTML: None
+********************** Contact link click is complete **************
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_More_Submenu_TC.png' href='images/test_IASPA_More_Submenu_TC.png' > 
+        <img src='images/test_IASPA_More_Submenu_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.LoginPage_TC.IASPAloginPageTest1</td>
+    <td>2</td>
+    <td>2</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c6',2)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt6.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_More_Submenu_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt6.1')" >
+        pass</a>
+
+    <div id='div_pt6.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt6.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt6.1: Result value:IASPA
+
+ Inside if:IASPA
+../Reports/images/test_IASPA_More_Submenu_TC.png,Name:test_IASPA_More_Submenu_TC
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_More_Submenu_TC.png' href='images/test_IASPA_More_Submenu_TC.png' > 
+        <img src='images/test_IASPA_More_Submenu_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr id='pt6.2' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_More_Submenu_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt6.2')" >
+        pass</a>
+
+    <div id='div_pt6.2' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt6.2').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt6.2: Result value:IASPA
+
+ Inside if:IASPA
+../Reports/images/test_IASPA_More_Submenu_TC.png,Name:test_IASPA_More_Submenu_TC
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_More_Submenu_TC.png' href='images/test_IASPA_More_Submenu_TC.png' > 
+        <img src='images/test_IASPA_More_Submenu_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.Login_SM_Profile_TC.LoginProfileTest</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c7',1)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt7.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_Login_Profile_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt7.1')" >
+        pass</a>
+
+    <div id='div_pt7.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt7.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt7.1: Result value:IASPA
+Login into IASPA
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Profile_TC.png' href='images/test_IASPA_Login_Profile_TC.png' > 
+        <img src='images/test_IASPA_Login_Profile_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.Login_SM_MyAccount_TC.LoginSMPageAccountTest</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c8',1)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt8.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_Login_Submenu_Account_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt8.1')" >
+        pass</a>
+
+    <div id='div_pt8.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt8.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt8.1: Result value:
+
+ Inside else:
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Submenu_Account_TC.png' href='images/test_IASPA_Login_Submenu_Account_TC.png' > 
+        <img src='images/test_IASPA_Login_Submenu_Account_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.Login_SM_Mymembership_TC.LoginSMMembershipTest</td>
+    <td>2</td>
+    <td>2</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c9',2)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt9.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_Login_Member_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt9.1')" >
+        pass</a>
+
+    <div id='div_pt9.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt9.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt9.1: Result value:IASPA
+
+ Inside if:IASPA
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Member_TC.png' href='images/test_IASPA_Login_Member_TC.png' > 
+        <img src='images/test_IASPA_Login_Member_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr id='pt9.2' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_Login_Member_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt9.2')" >
+        pass</a>
+
+    <div id='div_pt9.2' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt9.2').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt9.2: Result value:IASPA
+
+ Inside if:IASPA
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Member_TC.png' href='images/test_IASPA_Login_Member_TC.png' > 
+        <img src='images/test_IASPA_Login_Member_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.Login_SM_MyWallet_TC.LoginPageWalletTest</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c10',1)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt10.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_Login_Submenu_Wallet_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt10.1')" >
+        pass</a>
+
+    <div id='div_pt10.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt10.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt10.1: Result value:
+
+ Inside else:
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Submenu_Wallet_TC.png' href='images/test_IASPA_Login_Submenu_Wallet_TC.png' > 
+        <img src='images/test_IASPA_Login_Submenu_Wallet_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='errorClass'>
+    <td>IASPA.LoginPage_Submenu_TC.LoginPageSubmenuTest</td>
+    <td>6</td>
+    <td>2</td>
+    <td>0</td>
+    <td>4</td>
+    <td><a href="javascript:showClassDetail('c11',6)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt11.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_Login_Logout_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt11.1')" >
+        pass</a>
+
+    <div id='div_pt11.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt11.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt11.1: Result value:IASPA
+
+ Inside if:IASPA
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Logout_TC.png' href='images/test_IASPA_Login_Logout_TC.png' > 
+        <img src='images/test_IASPA_Login_Logout_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr id='pt11.2' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_Login_MyWallet_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt11.2')" >
+        pass</a>
+
+    <div id='div_pt11.2' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt11.2').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt11.2: Result value:My Wallet
+
+ Inside if:My Wallet
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_MyWallet_TC.png' href='images/test_IASPA_Login_MyWallet_TC.png' > 
+        <img src='images/test_IASPA_Login_MyWallet_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr id='ft11.3' class='none'>
+    <td class='errorCase'><div class='testcase'>test_IASPA_Login_Myaccount_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_ft11.3')" >
+        error</a>
+
+    <div id='div_ft11.3' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_ft11.3').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+ft11.3: Test Completed
+Traceback (most recent call last):
+  File "C:\Srasys-2023\IASPA2\IASPA\LoginPage_Submenu_TC.py", line 104, in test_IASPA_Login_Myaccount_TC
+    self.IASPA_Loginpage()
+  File "C:\Srasys-2023\IASPA2\IASPA\LoginPage_Submenu_TC.py", line 19, in IASPA_Loginpage
+    self.driver.find_element(By.XPATH,"/html/body/div/div/div[4]/div/header/div/div[2]/div[2]/div/div/div[3]/button/span").click()
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\webdriver.py", line 855, in find_element
+    return self.execute(Command.FIND_ELEMENT, {
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\webdriver.py", line 428, in execute
+    self.error_handler.check_response(response)
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\errorhandler.py", line 243, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"xpath","selector":"/html/body/div/div/div[4]/div/header/div/div[2]/div[2]/div/div/div[3]/button/span"}
+  (Session info: MicrosoftEdge=119.0.2151.58)
+Stacktrace:
+	GetHandleVerifier [0x00007FF6550A25B2+60402]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF655027302+253666]
+	(No symbol) [0x00007FF654DF9C99]
+	(No symbol) [0x00007FF654E49FD4]
+	(No symbol) [0x00007FF654E4A10A]
+	(No symbol) [0x00007FF654E881D7]
+	(No symbol) [0x00007FF654E6BACF]
+	(No symbol) [0x00007FF654E3D766]
+	(No symbol) [0x00007FF654E85111]
+	(No symbol) [0x00007FF654E6B863]
+	(No symbol) [0x00007FF654E3C585]
+	(No symbol) [0x00007FF654E3B993]
+	(No symbol) [0x00007FF654E3CD14]
+	Microsoft::Applications::Events::EventProperty::to_string [0x00007FF655283454+1161924]
+	(No symbol) [0x00007FF654EBE5F6]
+	Microsoft::Applications::Events::EventProperty::~EventProperty [0x00007FF654F7B083+37459]
+	Microsoft::Applications::Events::EventProperty::~EventProperty [0x00007FF654F72C4D+3613]
+	Microsoft::Applications::Events::EventProperty::to_string [0x00007FF655282194+1157124]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF655031658+295480]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65502CB24+276228]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65502CC52+276530]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65501FA41+222753]
+	BaseThreadInitThunk [0x00007FFEC410257D+29]
+	RtlUserThreadStart [0x00007FFEC5B0AA78+40]
+
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='errorCase'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Myaccount_TC.png' href='images/test_IASPA_Login_Myaccount_TC.png' > 
+        <img src='images/test_IASPA_Login_Myaccount_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr id='ft11.4' class='none'>
+    <td class='errorCase'><div class='testcase'>test_IASPA_Login_Myaddress_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_ft11.4')" >
+        error</a>
+
+    <div id='div_ft11.4' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_ft11.4').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+ft11.4: Test Completed
+Traceback (most recent call last):
+  File "C:\Srasys-2023\IASPA2\IASPA\LoginPage_Submenu_TC.py", line 71, in test_IASPA_Login_Myaddress_TC
+    self.IASPA_Loginpage()
+  File "C:\Srasys-2023\IASPA2\IASPA\LoginPage_Submenu_TC.py", line 19, in IASPA_Loginpage
+    self.driver.find_element(By.XPATH,"/html/body/div/div/div[4]/div/header/div/div[2]/div[2]/div/div/div[3]/button/span").click()
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\webdriver.py", line 855, in find_element
+    return self.execute(Command.FIND_ELEMENT, {
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\webdriver.py", line 428, in execute
+    self.error_handler.check_response(response)
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\errorhandler.py", line 243, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"xpath","selector":"/html/body/div/div/div[4]/div/header/div/div[2]/div[2]/div/div/div[3]/button/span"}
+  (Session info: MicrosoftEdge=119.0.2151.58)
+Stacktrace:
+	GetHandleVerifier [0x00007FF6550A25B2+60402]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF655027302+253666]
+	(No symbol) [0x00007FF654DF9C99]
+	(No symbol) [0x00007FF654E49FD4]
+	(No symbol) [0x00007FF654E4A10A]
+	(No symbol) [0x00007FF654E881D7]
+	(No symbol) [0x00007FF654E6BACF]
+	(No symbol) [0x00007FF654E3D766]
+	(No symbol) [0x00007FF654E85111]
+	(No symbol) [0x00007FF654E6B863]
+	(No symbol) [0x00007FF654E3C585]
+	(No symbol) [0x00007FF654E3B993]
+	(No symbol) [0x00007FF654E3CD14]
+	Microsoft::Applications::Events::EventProperty::to_string [0x00007FF655283454+1161924]
+	(No symbol) [0x00007FF654EBE5F6]
+	Microsoft::Applications::Events::EventProperty::~EventProperty [0x00007FF654F7B083+37459]
+	Microsoft::Applications::Events::EventProperty::~EventProperty [0x00007FF654F72C4D+3613]
+	Microsoft::Applications::Events::EventProperty::to_string [0x00007FF655282194+1157124]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF655031658+295480]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65502CB24+276228]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65502CC52+276530]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65501FA41+222753]
+	BaseThreadInitThunk [0x00007FFEC410257D+29]
+	RtlUserThreadStart [0x00007FFEC5B0AA78+40]
+
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='errorCase'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Myaddress_TC.png' href='images/test_IASPA_Login_Myaddress_TC.png' > 
+        <img src='images/test_IASPA_Login_Myaddress_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr id='ft11.5' class='none'>
+    <td class='errorCase'><div class='testcase'>test_IASPA_Login_Mymembership_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_ft11.5')" >
+        error</a>
+
+    <div id='div_ft11.5' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_ft11.5').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+ft11.5: Test Completed
+Traceback (most recent call last):
+  File "C:\Srasys-2023\IASPA2\IASPA\LoginPage_Submenu_TC.py", line 55, in test_IASPA_Login_Mymembership_TC
+    self.IASPA_Loginpage()
+  File "C:\Srasys-2023\IASPA2\IASPA\LoginPage_Submenu_TC.py", line 19, in IASPA_Loginpage
+    self.driver.find_element(By.XPATH,"/html/body/div/div/div[4]/div/header/div/div[2]/div[2]/div/div/div[3]/button/span").click()
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\webdriver.py", line 855, in find_element
+    return self.execute(Command.FIND_ELEMENT, {
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\webdriver.py", line 428, in execute
+    self.error_handler.check_response(response)
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\errorhandler.py", line 243, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"xpath","selector":"/html/body/div/div/div[4]/div/header/div/div[2]/div[2]/div/div/div[3]/button/span"}
+  (Session info: MicrosoftEdge=119.0.2151.58)
+Stacktrace:
+	GetHandleVerifier [0x00007FF6550A25B2+60402]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF655027302+253666]
+	(No symbol) [0x00007FF654DF9C99]
+	(No symbol) [0x00007FF654E49FD4]
+	(No symbol) [0x00007FF654E4A10A]
+	(No symbol) [0x00007FF654E881D7]
+	(No symbol) [0x00007FF654E6BACF]
+	(No symbol) [0x00007FF654E3D766]
+	(No symbol) [0x00007FF654E85111]
+	(No symbol) [0x00007FF654E6B863]
+	(No symbol) [0x00007FF654E3C585]
+	(No symbol) [0x00007FF654E3B993]
+	(No symbol) [0x00007FF654E3CD14]
+	Microsoft::Applications::Events::EventProperty::to_string [0x00007FF655283454+1161924]
+	(No symbol) [0x00007FF654EBE5F6]
+	Microsoft::Applications::Events::EventProperty::~EventProperty [0x00007FF654F7B083+37459]
+	Microsoft::Applications::Events::EventProperty::~EventProperty [0x00007FF654F72C4D+3613]
+	Microsoft::Applications::Events::EventProperty::to_string [0x00007FF655282194+1157124]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF655031658+295480]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65502CB24+276228]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65502CC52+276530]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65501FA41+222753]
+	BaseThreadInitThunk [0x00007FFEC410257D+29]
+	RtlUserThreadStart [0x00007FFEC5B0AA78+40]
+
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='errorCase'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Mymembership_TC.png' href='images/test_IASPA_Login_Mymembership_TC.png' > 
+        <img src='images/test_IASPA_Login_Mymembership_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr id='ft11.6' class='none'>
+    <td class='errorCase'><div class='testcase'>test_IASPA_Login_Profile_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_ft11.6')" >
+        error</a>
+
+    <div id='div_ft11.6' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_ft11.6').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+ft11.6: Test Completed
+Traceback (most recent call last):
+  File "C:\Srasys-2023\IASPA2\IASPA\LoginPage_Submenu_TC.py", line 37, in test_IASPA_Login_Profile_TC
+    self.IASPA_Loginpage()
+  File "C:\Srasys-2023\IASPA2\IASPA\LoginPage_Submenu_TC.py", line 19, in IASPA_Loginpage
+    self.driver.find_element(By.XPATH,"/html/body/div/div/div[4]/div/header/div/div[2]/div[2]/div/div/div[3]/button/span").click()
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\webdriver.py", line 855, in find_element
+    return self.execute(Command.FIND_ELEMENT, {
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\webdriver.py", line 428, in execute
+    self.error_handler.check_response(response)
+  File "C:\Users\padma.DESKTOP-ODC64OD\AppData\Roaming\Python\Python310\site-packages\selenium\webdriver\remote\errorhandler.py", line 243, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"xpath","selector":"/html/body/div/div/div[4]/div/header/div/div[2]/div[2]/div/div/div[3]/button/span"}
+  (Session info: MicrosoftEdge=119.0.2151.58)
+Stacktrace:
+	GetHandleVerifier [0x00007FF6550A25B2+60402]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF655027302+253666]
+	(No symbol) [0x00007FF654DF9C99]
+	(No symbol) [0x00007FF654E49FD4]
+	(No symbol) [0x00007FF654E4A10A]
+	(No symbol) [0x00007FF654E881D7]
+	(No symbol) [0x00007FF654E6BACF]
+	(No symbol) [0x00007FF654E3D766]
+	(No symbol) [0x00007FF654E85111]
+	(No symbol) [0x00007FF654E6B863]
+	(No symbol) [0x00007FF654E3C585]
+	(No symbol) [0x00007FF654E3B993]
+	(No symbol) [0x00007FF654E3CD14]
+	Microsoft::Applications::Events::EventProperty::to_string [0x00007FF655283454+1161924]
+	(No symbol) [0x00007FF654EBE5F6]
+	Microsoft::Applications::Events::EventProperty::~EventProperty [0x00007FF654F7B083+37459]
+	Microsoft::Applications::Events::EventProperty::~EventProperty [0x00007FF654F72C4D+3613]
+	Microsoft::Applications::Events::EventProperty::to_string [0x00007FF655282194+1157124]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF655031658+295480]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65502CB24+276228]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65502CC52+276530]
+	Microsoft::Applications::Events::ILogConfiguration::operator* [0x00007FF65501FA41+222753]
+	BaseThreadInitThunk [0x00007FFEC410257D+29]
+	RtlUserThreadStart [0x00007FFEC5B0AA78+40]
+
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='errorCase'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Profile_TC.png' href='images/test_IASPA_Login_Profile_TC.png' > 
+        <img src='images/test_IASPA_Login_Profile_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.Login_SM_Myaddress_TC.LoginSMMyaddressTest</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c12',1)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt12.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_Login_Submyaddress_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt12.1')" >
+        pass</a>
+
+    <div id='div_pt12.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt12.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt12.1: Result value:IASPA
+
+ Inside if:IASPA
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_Login_Submyaddress_TC.png' href='images/test_IASPA_Login_Submyaddress_TC.png' > 
+        <img src='images/test_IASPA_Login_Submyaddress_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td>IASPA.Logout_TC.IASPAlogoutPageTest</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td><a href="javascript:showClassDetail('c13',1)">Detail</a></td>
+    <td>Screen Short Info</td>
+</tr>
+
+<tr id='pt13.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_IASPA_More_Submenu_TC</div></td>
+    <td colspan='5' align='center'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();' href="javascript:showTestDetail('div_pt13.1')" >
+        pass</a>
+
+    <div id='div_pt13.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();' onclick="document.getElementById('div_pt13.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt13.1: Result value:IASPA
+Login into IASPA
+Test Completed
+
+
+        </pre>      
+    </div>
+    <!--css div popup end-->
+
+    </td>
+    <td class='none'> 
+        <a target="_blank" onclick='images/test_IASPA_More_Submenu_TC.png' href='images/test_IASPA_More_Submenu_TC.png' > 
+        <img src='images/test_IASPA_More_Submenu_TC.png' alt="Paris" style="width:50px">
+        </a>
+    </td>
+</tr>
+
+<tr id='total_row'>
+    <td>Total</td>
+    <td>20</td>
+    <td>16</td>
+    <td>0</td>
+    <td>4</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table>
+
+<div id='ending'>&nbsp;</div>
+
+</body>
+</html>
